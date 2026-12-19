@@ -2,7 +2,7 @@
   "benchmark": "longmemeval",
   "engine": "fts5-keyword",
   "k": 5,
-  "run_at": "2026-12-19T10:52:12+00:00",
+  "run_at": "2026-12-19T12:29:17+00:00",
   "haystacks": 500,
   "episodes": 246750,
   "queries_scored": 500,
@@ -11,9 +11,9 @@
     "recall@5": 0.8784,
     "hit@5": 0.952,
     "mrr@5": 0.8931,
-    "ingest_seconds_per_1k": 0.0798,
-    "search_p50_ms": 2.294,
-    "search_p95_ms": 4.655,
+    "ingest_seconds_per_1k": 0.081,
+    "search_p50_ms": 2.405,
+    "search_p95_ms": 4.881,
     "db_size_mb_total": 524.89
   },
   "by_category": {
@@ -40,6 +40,14 @@
     "temporal-reasoning": {
       "queries": 133,
       "recall@5": 0.8331
+    }
+  },
+  "tracked": {
+    "knowledge_update": {
+      "queries": 78,
+      "newest_in_top_5": 0.9615,
+      "both_answer_groups_retrieved": 74,
+      "newest_ranked_first_when_both_retrieved": 0.5
     }
   }
 }

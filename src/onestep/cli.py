@@ -65,9 +65,10 @@ def _cmd_serve(_: argparse.Namespace) -> int:
 def _load_benchmark(name: str, limit: int | None) -> tuple[list[Dataset], Path]:
     if name == "synthetic":
         return [load_dataset(SYNTHETIC_PATH)], SYNTHETIC_PATH
-    if name == "longmemeval":
+    if name in ("longmemeval", "longmemeval-turn"):
         path = DATA_DIR / "longmemeval" / "longmemeval_s_cleaned.json"
-        return load_longmemeval(path, limit=limit), path
+        granularity = "turn" if name == "longmemeval-turn" else "session"
+        return load_longmemeval(path, granularity=granularity, limit=limit), path
     if name == "locomo":
         path = DATA_DIR / "locomo" / "locomo10.json"
         return load_locomo(path, limit=limit), path
@@ -130,7 +131,7 @@ def build_parser() -> argparse.ArgumentParser:
     serve.set_defaults(func=_cmd_serve)
 
     ev = sub.add_parser("eval", help="run retrieval eval on a benchmark")
-    ev.add_argument("benchmark", choices=["synthetic", "longmemeval", "locomo"])
+    ev.add_argument("benchmark", choices=["synthetic", "longmemeval", "longmemeval-turn", "locomo"])
     ev.add_argument("-k", type=int, default=5)
     ev.add_argument("--limit", type=int, default=None, help="first N haystacks (quick runs)")
     ev.add_argument(

@@ -66,20 +66,45 @@ Extractors (plugin per agent) -> ingestion (batched, incremental, dedupe)
   fact), ingestion cost (tokens and seconds per 1k messages), search latency, DB size.
 - Public benchmarks: LongMemEval and LoCoMo, plus a private set from the user's own history.
   Not yet loaded; needs the user's permission to download.
-- Benchmarks (retrieval only, no LLM): LongMemEval s-cleaned (500 questions, session-level gold)
-  and LoCoMo locomo10 (1,982 scored queries, turn-level gold). Data lives in `eval/data/`, which
-  is git-ignored. Each haystack gets its own store.
-- Baseline (FTS5 keyword, k=5):
-  - LongMemEval: recall@5 0.878, hit@5 0.952, MRR@5 0.893.
-  - LoCoMo: recall@5 0.446, hit@5 0.482, MRR@5 0.346. Gold sets are multi-turn, so hit@5 is easier
-    to compare.
+## Retrieval targets (read this before optimising anything)
+
+- **Primary target: LoCoMo.** Phase 3 and later tune against LoCoMo. Its keyword baseline has real
+  headroom. Headline number: hit@5 (recall@5 is lower because gold sets are multi-turn).
+- **LongMemEval is a regression guard, not a target.** Keyword retrieval is already near the
+  ceiling there (session-level hit@5 0.952). The only goal is "do not break it." Do not spend
+  effort raising it.
+- **Supersession is tracked separately** on the LongMemEval knowledge-update subset. It is a
+  retrieval-level proxy (newest answer session ranked above the older one). Baseline: 0.500,
+  which is a coin flip. Phase 2 must not regress it and should move it clearly. This proxy does
+  not measure whether a superseded fact is dropped from an answer; that needs a fact-level eval.
+- Report LongMemEval at both granularities: `longmemeval` (session) and `longmemeval-turn`
+  (turn, comparable to LoCoMo).
+
+## Evaluation (measure before optimising)
+
+- The eval harness comes first. Every optimisation needs a before/after number.
+- Metrics: recall@k, hit@k, MRR@k, supersession proxy, ingestion cost (seconds per 1k
+  episodes), search latency, DB size. Answer accuracy (LLM-judged) is not built yet.
+- Benchmarks (retrieval only, no LLM): LongMemEval s-cleaned (500 haystacks, 493 turns each) and
+  LoCoMo locomo10 (10 haystacks, 1,982 scored queries). Data lives in `eval/data/` and is
+  git-ignored. Each haystack gets its own store.
+- Keyword baseline (FTS5, k=5):
+
+| Benchmark | Queries | recall@5 | hit@5 | MRR@5 |
+|---|---|---|---|---|
+| LoCoMo (primary) | 1,982 | 0.446 | 0.482 | 0.346 |
+| LongMemEval session (guard) | 500 | 0.878 | 0.952 | 0.893 |
+| LongMemEval turn (guard) | 479 | 0.673 | 0.785 | 0.644 |
+
 - Offline smoke set: `eval/datasets/synthetic_v0.json` (24 episodes). Only for quick checks, never
   as a baseline.
 - Results: summary metrics go to `eval/results/` (committable). Per-query details go to
   `eval/results/details/` (git-ignored). Runs over the user's own history must use `--private`,
   which writes to `eval/results/private/` (git-ignored).
-- Answer accuracy (LLM-judged) is not built yet. When it is, it must use a local Ollama model,
-  never an API model. Ollama is not installed yet.
+- LLM use: the local model is Ollama `qwen2.5:7b` (4.68 GB, Q4_K_M), running at
+  `127.0.0.1:11434`. Never use an API model in the eval loop. Structured output via the JSON-schema
+  `format` field works. Measured speed on the M4 is about 10 tokens/s, so long extraction runs
+  need the resumable pipeline first.
 
 ## Commands
 

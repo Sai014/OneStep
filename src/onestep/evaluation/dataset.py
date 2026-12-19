@@ -33,6 +33,8 @@ class DatasetQuery:
     query: str
     gold: frozenset[str]
     category: str = ""
+    # Gold group with the latest date, when the benchmark defines an update (knowledge-update).
+    newest_gold: str | None = None
 
 
 @dataclass(frozen=True)
