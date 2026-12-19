@@ -1,0 +1,41 @@
+{
+  "benchmark": "locomo",
+  "engine": "fts5-keyword",
+  "k": 5,
+  "run_at": "2026-12-19T10:51:43+00:00",
+  "haystacks": 10,
+  "episodes": 5882,
+  "queries_scored": 1982,
+  "queries_skipped_no_gold": 4,
+  "metrics": {
+    "recall@5": 0.446,
+    "hit@5": 0.4818,
+    "mrr@5": 0.3465,
+    "ingest_seconds_per_1k": 0.0288,
+    "search_p50_ms": 1.177,
+    "search_p95_ms": 1.693,
+    "db_size_mb_total": 2.97
+  },
+  "by_category": {
+    "1": {
+      "queries": 282,
+      "recall@5": 0.1189
+    },
+    "2": {
+      "queries": 321,
+      "recall@5": 0.5065
+    },
+    "3": {
+      "queries": 92,
+      "recall@5": 0.1531
+    },
+    "4": {
+      "queries": 841,
+      "recall@5": 0.5206
+    },
+    "5": {
+      "queries": 446,
+      "recall@5": 0.5291
+    }
+  }
+}

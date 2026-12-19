@@ -1,0 +1,1 @@
+"""MCP hub server."""

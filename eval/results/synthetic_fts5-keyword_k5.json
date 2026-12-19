@@ -1,0 +1,25 @@
+{
+  "benchmark": "synthetic",
+  "engine": "fts5-keyword",
+  "k": 5,
+  "run_at": "2026-12-19T10:51:21+00:00",
+  "haystacks": 1,
+  "episodes": 24,
+  "queries_scored": 18,
+  "queries_skipped_no_gold": 0,
+  "metrics": {
+    "recall@5": 0.7222,
+    "hit@5": 0.7222,
+    "mrr@5": 0.6083,
+    "ingest_seconds_per_1k": 0.0478,
+    "search_p50_ms": 0.179,
+    "search_p95_ms": 0.374,
+    "db_size_mb_total": 0.04
+  },
+  "by_category": {
+    "": {
+      "queries": 18,
+      "recall@5": 0.7222
+    }
+  }
+}
